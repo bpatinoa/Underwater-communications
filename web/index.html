@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador UWOC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Simulador de comunicaciones ópticas submarinas</h1>
+    <p>Un haz de luz cruza el agua: mira cómo llega y por qué se deforma.</p>
+  </div>
+  <div class="scenarios" id="scenarios" aria-label="Escenarios"></div>
+</header>
+
+<div class="layout">
+  <aside id="controls" aria-label="Parámetros"></aside>
+
+  <main>
+    <div class="status" id="status" role="status">Conectando con el motor…</div>
+    <section class="tiles" id="tiles"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>El haz dentro del agua</h2>
+        <span class="hint">Vista lateral a escala. El color es la cantidad de luz (escala logarítmica); los puntos son fotones simulados.</span>
+      </div>
+      <canvas id="beam" class="beam"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:#f4fff9"></i>fotón directo</span>
+        <span><i class="dot" style="background:#d28e05"></i>fotón dispersado</span>
+        <span><i class="bar" style="background:#e76624"></i>abertura del receptor</span>
+        <span class="ramp"><i></i>menos luz → más luz</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Señal enviada y señal recibida</h2>
+          <span class="hint">Cada curva está normalizada a su propio máximo, para comparar la forma.</span>
+        </div>
+        <canvas id="wave" class="chart"></canvas>
+        <div class="legend" id="wave-legend"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Diagrama de ojo en el receptor</h2>
+          <span class="hint">Dos símbolos superpuestos, con ruido. Un ojo abierto se decide sin errores.</span>
+        </div>
+        <canvas id="eye" class="chart"></canvas>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Respuesta al impulso del agua</h2>
+          <span class="hint" id="h-hint">Luz dispersada que llega tarde, según su retardo tras la luz directa.</span>
+        </div>
+        <canvas id="impulse" class="chart"></canvas>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="tabs" id="tabs" role="tablist">
+            <button role="tab" data-tab="plane" class="on">Mancha en el receptor</button>
+            <button role="tab" data-tab="freq">Respuesta en frecuencia</button>
+            <button role="tab" data-tab="phase">Función de fase</button>
+            <button role="tab" data-tab="fading">Desvanecimiento</button>
+          </div>
+          <span class="hint" id="tab-hint"></span>
+        </div>
+        <canvas id="extra" class="chart"></canvas>
+        <div class="legend" id="extra-legend"></div>
+      </section>
+    </div>
+
+    <footer>
+      Motor en C: Monte Carlo de fotones + cadena no lineal–lineal–no lineal.
+      <a id="json-link" href="#" target="_blank" rel="noopener">Ver los datos de esta simulación (JSON)</a>
+    </footer>
+  </main>
+</div>
+<div id="tooltip" class="tooltip" hidden></div>
+<script src="plot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
